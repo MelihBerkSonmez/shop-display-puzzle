@@ -6,7 +6,7 @@ public abstract class StaticSquare implements ICaseObject {
     //And they do provide support and do not allow adjacency through
 
     @Override
-    public boolean isMoveable() {
+    public boolean isMovable() {
         return false;
     }
 
@@ -16,7 +16,7 @@ public abstract class StaticSquare implements ICaseObject {
     }
 
     @Override
-    public boolean provideSupport() {
+    public boolean providesSupport() {
         return true;
     }
 
