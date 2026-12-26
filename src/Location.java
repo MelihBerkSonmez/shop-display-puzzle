@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 //Uses 0-based indexing
 public class Location {
     private int row;
@@ -6,6 +8,15 @@ public class Location {
     public Location(int row, int column) {
         this.row = row;
         this.column = column;
+    }
+
+    public Location(Location other) {
+        if (other == null) {
+            throw new IllegalArgumentException("[Location-Copy Constructor] other cannot be null!");
+        }
+
+        this.row = other.row;
+        this.column = other.column;
     }
 
     //Setters
@@ -44,25 +55,57 @@ public class Location {
      * <p>Accepted format examples:
      * <p>2-5 or r2-c5 or R2-C5 (not case-sensitive)</p>
      * </p>
-     * @param locationString the string representation of the string
+     * @param input the string representation of the string
      * @return {@code Location} object representing the location in terms of rows and columns
-     * @throws IllegalArgumentException if the locationString is null, or invalid
+     * @throws IllegalArgumentException if the input is null, or invalid
      */
-    public static Location parse(String locationString) {
-        if (locationString == null || locationString.isEmpty()) {
-            throw new IllegalArgumentException("locationString cannot be null or empty!");
+    public static Location parse(String input) {
+        if (input == null || input.isEmpty()) {
+            throw new IllegalArgumentException("input cannot be null or empty!");
         }
 
         //Regex to validate the string
-        if (!locationString.matches("(?i)(?:\\d+-\\d+|r\\d+-c\\d+)")) {
+        if (!input.matches("(?i)(?:\\d+-\\d+|r\\d+-c\\d+)")) {
             throw new IllegalArgumentException("Invalid location format!");
         }
 
-        String[] indices = locationString.replaceAll("(?i)[rc]", "").split("-");
+        String[] indices = input.replaceAll("(?i)[rc]", "").split("-");
 
         int row = Integer.parseInt(indices[0]);
         int column = Integer.parseInt(indices[1]);
 
         return new Location(row, column);
+    }
+
+    //Overridden Object-Inherited Methods
+    @Override
+    public boolean equals(Object other) {
+        if (other == null) {
+            return false;
+        } else if (other.getClass() != this.getClass()) {
+            return false;
+        } else {
+            //Down casting
+            Location otherLocation = (Location) other;
+
+            return row == otherLocation.row && column == otherLocation.column;
+        }
+    }
+
+    //Returns a unique int hashCode, uses Objects.hash()
+    @Override
+    public int hashCode() {
+        return Objects.hash(row, column);
+    }
+
+    /**
+     * Caution! Returns a string representation of the
+     * {@code Location} object in 1-based indexing format
+     * The actual {@code Location} object uses 0-based indexing
+     * internally!
+     */
+    @Override
+    public String toString() {
+        return (row + 1) + "-" + (column + 1);
     }
 }
