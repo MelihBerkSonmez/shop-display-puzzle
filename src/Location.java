@@ -74,7 +74,7 @@ public class Location {
         int row = Integer.parseInt(indices[0]);
         int column = Integer.parseInt(indices[1]);
 
-        return new Location(row, column);
+       return new Location(row - 1, column - 1);
     }
 
     //Overridden Object-Inherited Methods
