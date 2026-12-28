@@ -1,7 +1,7 @@
 package com.shop.model;
 
 public enum Color {
-    //Item colors
+    // Item colors
     RED,
     YELLOW,
     WHITE,

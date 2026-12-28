@@ -42,17 +42,21 @@ public class AdjacencyFinder {
         int r = row + rowStep;
         int c = col + colStep;
 
-        while (grid.contains(r, c) && grid.get(r, c).allowsAdjacencyThrough()) {
+        while (grid.contains(r, c)) {
+            ICaseObject found = grid.get(r, c);
+            if (found == null) {
+                return;
+            }
+
+            // Only shelves let the search continue beyond this square.
+            if (!found.allowsAdjacencyThrough()) {
+                if (found instanceof ShopItem && found != item) {
+                    adjacent.add((ShopItem) found);
+                }
+                return;
+            }
             r += rowStep;
             c += colStep;
-        }
-
-        // Empty and blocked squares are not items, so they end the search
-        if (grid.contains(r, c)) {
-            ICaseObject found = grid.get(r, c);
-            if (found != item && found instanceof ShopItem) {
-                adjacent.add((ShopItem) found);
-            }
         }
     }
 }

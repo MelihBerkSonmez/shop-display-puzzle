@@ -2,12 +2,8 @@ package com.shop.square;
 
 import com.shop.model.ICaseObject;
 
-/** Fixed StaticSquare features. Subclasses specialize support and visibility by overriding. */
+/** Fixed squares share these defaults. Empty squares and shelves override them as needed. */
 public abstract class StaticSquare implements ICaseObject {
-
-    //Naturally, StaticSquare is not movable, placeable
-    //And they do provide support and do not allow adjacency through
-
     @Override
     public boolean isMovable() {
         return false;

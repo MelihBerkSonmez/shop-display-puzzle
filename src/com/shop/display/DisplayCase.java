@@ -103,9 +103,13 @@ public class DisplayCase {
         }
     }
 
-    // Delegates the adjacency search for an already placed item to AdjacencyFinder.
+    // An item has no neighbors before placement or after removal.
     public Set<ShopItem> getAdjacentItems(ShopItem item) {
-        return adjacency.findAdjacentItems(item, new Location(positions.get(item)));
+        Location position = positions.get(item);
+        if (position == null) {
+            return Set.of();
+        }
+        return adjacency.findAdjacentItems(item, new Location(position));
     }
 
     // Returns the valid item area as zero-based [row, column] pairs in row order.

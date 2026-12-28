@@ -71,7 +71,7 @@ public class ShopPuzzle {
             }
         }
 
-        //Private (Auxiliary) Methods
+        // Private (Auxiliary) Methods
 
         /**
          * Outputs the given prompt using {@code System.out}.
@@ -100,8 +100,10 @@ public class ShopPuzzle {
                     System.out.println("INCORRECT INPUT: " + e.getMessage());
                 }
             }
-            System.out.println("The puzzle file has been loaded. The display case (" + display.size() + ") is being prepared.");
-            System.out.println("Your goal is to place all items so that the customer buys every single one of them.");
+            System.out.println("The puzzle file has been loaded. The display case (" + display.size()
+                    + ") is being prepared.");
+            System.out.println("Your goal is to place all items so that the customer buys "
+                    + "every single one of them.");
             System.out.println("\nThe initial state of the display case:");
             display.printDisplayCase();
         }
@@ -112,7 +114,8 @@ public class ShopPuzzle {
          * @return the input given by the user, obtained by a {@code Scanner} object.
          */
         private String choice() {
-            System.out.println("\n=====> MAIN MENU (Items left to place: " + display.getRemainingItemCount() + ")");
+            System.out.println("\n=====> MAIN MENU (Items left to place: "
+                    + display.getRemainingItemCount() + ")");
             System.out.println("[1] Show the display case\n[2] Place an item\n[3] Remove an item");
             System.out.println("[4] Open the shop!\n[5] Reset the display case\n[6] Quit");
 
@@ -179,7 +182,7 @@ public class ShopPuzzle {
                         return location;
                     }
                 } catch (IllegalArgumentException e) {
-                    //An invalid format and an out-of-bounds location use the same prompt.
+                    // An invalid format and an out-of-bounds location use the same prompt.
                 }
 
                 answer = ask("INCORRECT INPUT: The location is not valid. Please reenter the location: ");
@@ -201,7 +204,7 @@ public class ShopPuzzle {
                 return;
             }
 
-            //If the starting item is the only item on display, there is nothing to remove.
+            // If the starting item is the only item on display, there is nothing to remove.
             if (!placing && display.getItems().size() - remaining == 1) {
                 System.out.println("There are no movable items to remove.");
                 return;
@@ -214,7 +217,7 @@ public class ShopPuzzle {
                 Location position = location(item);
                 display.placeItem(item, position);
 
-                //Location uses 0-based indexing internally.
+                // Location uses 0-based indexing internally.
                 String address = "R" + (position.getRow() + 1) + "-C" + (position.getColumn() + 1);
                 System.out.println(name + " has been placed on " + address + ".");
             } else {

@@ -34,7 +34,8 @@ public class PlacementValidator {
                 if (!grid.contains(r, c)) {
                     throw new InvalidPlacementException(placementError + "it does not fit inside the display case.");
                 }
-                if (!grid.get(r, c).isPlaceable()) {
+                ICaseObject occupant = grid.get(r, c);
+                if (occupant != null && !occupant.isPlaceable()) {
                     throw new InvalidPlacementException(placementError + "it overlaps an occupied square.");
                 }
             }
@@ -46,7 +47,8 @@ public class PlacementValidator {
     }
 
     // Checks movability and alternative support for all directly affected items before removal.
-    public void validateRemoval(ShopItem item, Map<ShopItem, Location> positions) throws InvalidPlacementException {
+    public void validateRemoval(ShopItem item, Map<ShopItem, Location> positions)
+            throws InvalidPlacementException {
         if (!item.isMovable()) {
             throw new InvalidPlacementException(item.getName() + " (" + item.getId()
                     + ") is the starting item. It is fixed and cannot be removed.");
@@ -67,8 +69,8 @@ public class PlacementValidator {
             for (ShopItem supportedItem : supportedItems) {
                 if (!hasSupport(supportedItem, positions.get(supportedItem), item)) {
                     throw new InvalidPlacementException(item.getName() + " (" + item.getId()
-                            + ") cannot be removed since " +
-                            supportedItem.getName() + " (" + supportedItem.getId() + ") would be floating in midair.");
+                            + ") cannot be removed since " + supportedItem.getName()
+                            + " (" + supportedItem.getId() + ") would be floating in midair.");
                 }
             }
         }
@@ -82,7 +84,7 @@ public class PlacementValidator {
 
         for (int c = position.getColumn(); c < position.getColumn() + item.getWidth(); c++) {
             ICaseObject controlSquare = grid.get(position.getRow() + item.getHeight(), c);
-            if (controlSquare.providesSupport() && controlSquare != ignore) {
+            if (controlSquare != null && controlSquare != ignore && controlSquare.providesSupport()) {
                 return true;
             }
         }

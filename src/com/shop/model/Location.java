@@ -2,43 +2,40 @@ package com.shop.model;
 
 import java.util.Objects;
 
-//Uses 0-based indexing
+/** Coordinates are zero-based internally and one-based in the console. */
 public class Location {
     private int row;
     private int column;
 
     public Location(int row, int column) {
-        this.row = row;
-        this.column = column;
+        this.row = validateIndex(row, "row");
+        this.column = validateIndex(column, "column");
     }
 
     public Location(Location other) {
         if (other == null) {
-            throw new IllegalArgumentException("[Location-Copy Constructor] other cannot be null!");
+            throw new IllegalArgumentException("Location cannot be null.");
         }
-
         this.row = other.row;
         this.column = other.column;
     }
 
-    //Setters
-    public void setRow(int row) {
-        if (row < 0) {
-            throw new IllegalArgumentException("Invalid row! Accepted range is [0, Integer.MAX_VALUE]");
-        } else {
-            this.row = row;
+    // The upper bounds depend on the current display grid.
+    private static int validateIndex(int value, String name) {
+        if (value < 0) {
+            throw new IllegalArgumentException("Invalid " + name + ": " + value + ". Expected a nonnegative index.");
         }
+        return value;
+    }
+
+    public void setRow(int row) {
+        this.row = validateIndex(row, "row");
     }
 
     public void setColumn(int column) {
-        if (column < 0) {
-            throw new IllegalArgumentException("Invalid column! Accepted range is [0, Integer.MAX_VALUE]");
-        } else {
-            this.column = column;
-        }
+        this.column = validateIndex(column, "column");
     }
 
-    //Getters
     public int getRow() {
         return row;
     }
@@ -47,67 +44,43 @@ public class Location {
         return column;
     }
 
-    //Utility Methods
-
     /**
-     * Accepts a string input, if the input is valid
-     * then parses it to a corresponding location object.
-     * Otherwise, throws IllegalArgumentException.
+     * Accepts coordinates such as 2-5 or R2-C5, ignoring case.
      *
-     * <p>Accepted format examples:
-     * <p>2-5 or r2-c5 or R2-C5 (not case-sensitive)</p>
-     * </p>
-     * @param input the string representation of the string
-     * @return {@code Location} object representing the location in terms of rows and columns
-     * @throws IllegalArgumentException if the input is null, or invalid
+     * @param input the one-based coordinates entered by the user
+     * @return the corresponding zero-based location
+     * @throws IllegalArgumentException if the format is invalid or an index is less than one
      */
     public static Location parse(String input) {
-        if (input == null || input.isEmpty()) {
-            throw new IllegalArgumentException("input cannot be null or empty!");
-        }
-
-        //Regex to validate the string
-        if (!input.matches("(?i)(?:\\d+-\\d+|r\\d+-c\\d+)")) {
+        if (input == null || !input.matches("(?i)(?:\\d+-\\d+|r\\d+-c\\d+)")) {
             throw new IllegalArgumentException("Invalid location format!");
         }
 
         String[] indices = input.replaceAll("(?i)[rc]", "").split("-");
-
         int row = Integer.parseInt(indices[0]);
         int column = Integer.parseInt(indices[1]);
 
-       return new Location(row - 1, column - 1);
+        return new Location(row - 1, column - 1);
     }
 
-    //Overridden Object-Inherited Methods
     @Override
     public boolean equals(Object other) {
-        if (other == null) {
+        if (other == null || other.getClass() != getClass()) {
             return false;
-        } else if (other.getClass() != this.getClass()) {
-            return false;
-        } else {
-            //Down casting
-            Location otherLocation = (Location) other;
-
-            return row == otherLocation.row && column == otherLocation.column;
         }
+
+        Location otherLocation = (Location) other;
+        return row == otherLocation.row && column == otherLocation.column;
     }
 
-    //Returns a unique int hashCode, uses Objects.hash()
     @Override
     public int hashCode() {
         return Objects.hash(row, column);
     }
 
-    /**
-     * Caution! Returns a string representation of the
-     * {@code Location} object in 1-based indexing format
-     * The actual {@code Location} object uses 0-based indexing
-     * internally!
-     */
+    /** Converts both indices back to one-based coordinates. */
     @Override
     public String toString() {
-        return (row + 1) + "-" + (column + 1);
+        return ( row + 1) + "-" + ( column + 1);
     }
 }

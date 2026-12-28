@@ -1,51 +1,63 @@
 package com.shop.model;
 
-import java.util.*;
+import java.util.Objects;
 
-//Represents the size of an item in terms of height and width
+/** The height and width of an item in grid squares. */
 public class Size {
     private final int height;
     private final int width;
 
-    //Parameterized constructor
-    public Size(int height,int width){
-        if(height<=0 ||width<=0){throw new IllegalArgumentException("Height and width must be positive integers.");} //If the given values are not positive integers, throw an exception because size cannot be negative or zero
-        this.height =height;
-        this.width=width;}
+    public Size(int height, int width) {
+        if (height <= 0 || width <= 0) {
+            throw new IllegalArgumentException("Height and width must be positive integers.");
+        }
 
-    //Copy constructor
-    public Size(Size other){
-        if(other==null){throw new IllegalArgumentException("Cannot copy from a null Size object.");} //If the given Size object is null, throw an exception
-        this.height=other.height;
-        this.width=other.width;}
-    
-    //Getters
-    public int getHeight(){return height;}
-    public int getWidth(){return width;}
+        this.height = height;
+        this.width = width;
+    }
 
-    //Calculating area as height*width
-    public long getArea(){
-        return (long) height*width;} // (long) turns area into a long type 
-    
-    
+    public Size(Size other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Cannot copy from a null Size object.");
+        }
+
+        this.height = other.height;
+        this.width = other.width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    // Cast before multiplying to avoid integer overflow.
+    public long getArea() {
+        return (long) height * width;
+    }
+
     @Override
-    public int hashCode(){
-        return Objects.hash(height,width);}
-    
-    //Overriding equals method accordingly
+    public int hashCode() {
+        return Objects.hash(height, width);
+    }
+
     @Override
-    public boolean equals(Object obj){
-        if(this==obj){
-            return true;}
-        if(obj==null || this.getClass()!=obj.getClass()){
-            return false;}
-        Size other =(Size) obj; //Downcasting
-        return (this.height==other.height && this.width==other.width);}
-    
-    //Overriding toString method
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Size other = (Size) obj;
+        return height == other.height && width == other.width;
+    }
+
     @Override
-    public String toString(){
-        return (height+ "x"+width);//Returns the size in the format "heightxwidth"
+    public String toString() {
+        return height + "x" + width;
     }
 }
-
