@@ -30,7 +30,8 @@ public class PuzzleFileReader {
 
         int index = 0;
         while (index < lines.size()) {
-            String line = lines.get(index++);
+            // Only normalize command lines. Layout rows must retain their exact width.
+            String line = lines.get(index++).replace('\t', ' ').trim();
 
             // Split the line at the first space into its keyword and the rest
             String keyword = line;
@@ -118,10 +119,12 @@ public class PuzzleFileReader {
         try {
             Scanner scanner = new Scanner(new File(path), "UTF-8");
             while (scanner.hasNextLine()) {
-                // Removes tabs and the invisible mark some editors add
-                String line = scanner.nextLine()
-                        .replace("\uFEFF", "").replace('\t', ' ').trim();
-                if (!line.isEmpty() && !line.startsWith("//")) {
+                String line = scanner.nextLine();
+                if (lines.isEmpty() && line.startsWith("\uFEFF")) {
+                    line = line.substring(1);
+                }
+                String trimmed = line.trim();
+                if (!trimmed.isEmpty() && !trimmed.startsWith("//")) {
                     lines.add(line);
                 }
             }
